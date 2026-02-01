@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine?</title>
+
+<style>
+body {
+  background: #ffd6e8;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.card {
+  background: white;
+  width: 400px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background: hotpink;
+  color: white;
+  position: relative;
+  left: -45px;   /* 👈 move left (adjust value if needed) */
+}
+
+#noBtn {
+  position: absolute;
+  background: lightgray;
+}
+
+#celebrate {
+  display: none;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Daadoooo, will you be my valentine? ❤️</h2>
+  <button id="yesBtn" onclick="celebrate()">Yes</button>
+  <button id="noBtn">No</button>
+
+  <div id="celebrate">
+    <h2>YAY! 🎉</h2>
+    <img src="https://gifdb.com/images/thumbnail/cony-kiss-brown-xo44mpumtsh3zr3f.gif" width="250">
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 300;
+  const y = Math.random() * 200;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function celebrate() {
+  document.getElementById("celebrate").style.display = "block";
+
+  // hide buttons
+  document.getElementById("yesBtn").style.display = "none";
+  document.getElementById("noBtn").style.display = "none";
+}
+</script>
+
+</body>
+</html>
